@@ -5,6 +5,8 @@
 * **Autor:** Evelyn Oliveira Bonatto
 * **Status:** 🛠️ Concluído
 
+---
+
 ## 📌 Descrição
 Desafio AWS Step Functions - DIO
 
