@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 Descrição
+## 📝 Descrição
 Desafio AWS Step Functions - DIO
 
 Este projeto demonstra a criação de uma arquitetura Serverless orientada a eventos para processamento e manipulação de arquivos armazenados no **Amazon S3**, utilizando **AWS Step Functions** para orquestração e **AWS Lambda** para execução das regras de negócio.
@@ -28,8 +28,8 @@ O fluxo foi desenhado para tratar grandes volumes de dados de forma assíncrona 
 
 ## 📂 Arquivos do Repositório
 
-* [`statemachine.json`]([./statemachine.json](https://github.com/EvelynBonatto/desafio-aws-step-functions-dio/blob/main/statemachine.json)): Código em Amazon States Language (ASL) definindo o workflow.
-* [`lambda_function.py`]([./lambda_function.py](https://github.com/EvelynBonatto/desafio-aws-step-functions-dio/blob/main/lambda_function.py)): Lógica de leitura/gravação no S3 desenvolvida em Python.
+* [`statemachine.json`](https://github.com/EvelynBonatto/desafio-aws-step-functions-dio/blob/main/statemachine.json): Código em Amazon States Language (ASL) definindo o workflow.
+* [`lambda_function.py`](https://github.com/EvelynBonatto/desafio-aws-step-functions-dio/blob/main/lambda_function.py): Lógica de leitura/gravação no S3 desenvolvida em Python.
 
 ---
 
@@ -45,6 +45,8 @@ O fluxo foi desenhado para tratar grandes volumes de dados de forma assíncrona 
 * **Amazon S3** (Armazenamento de Objetos / Arquivos)
 * **Amazon States Language (ASL)**
 
+---
+
 ## 🔗 Conecte-se Comigo
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://(https://www.linkedin.com/in/evelyn-bonatto/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/evelyn-bonatto/)
