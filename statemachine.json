@@ -1,0 +1,49 @@
+{
+  "Comment": "Workflow de Processamento de Arquivos com Step Functions, Lambda e S3",
+  "StartAt": "TaskProcessarArquivo",
+  "States": {
+    "TaskProcessarArquivo": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:ProcessaArquivoS3",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "Falha"
+        }
+      ],
+      "Next": "VerificarStatus"
+    },
+    "VerificarStatus": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "sucesso",
+          "Next": "TaskSalvarResultadoS3"
+        }
+      ],
+      "Default": "Falha"
+    },
+    "TaskSalvarResultadoS3": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:SalvaResultadoS3",
+      "Next": "Sucesso"
+    },
+    "Sucesso": {
+      "Type": "Succeed"
+    },
+    "Falha": {
+      "Type": "Fail",
+      "Error": "ErroProcessamentoS3",
+      "Cause": "Ocorreu uma falha ao processar ou ler o arquivo no S3."
+    }
+  }
+}
